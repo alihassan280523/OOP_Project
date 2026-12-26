@@ -3,6 +3,10 @@ package Packages.Frames;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 
 import javax.swing.*;
 import javax.swing.border.*;
@@ -69,8 +73,55 @@ public class UserLogIn extends JFrame implements  ActionListener{
     public void actionPerformed(ActionEvent e){
         if(e.getSource()==logInButton){
 
-            this.dispose();
-            new NewWindow();
+            String username=usernameTextField.getText();
+            char[] password=passwordField.getPassword();
+            
+
+            BufferedReader br=null;
+            String line;
+            String[] text;
+            boolean isValid=false;
+            char[] temp=null;
+
+            try{
+
+                br=new BufferedReader(new FileReader("./Packages/UserDataFiles/LogInData.txt"));
+                while((line=br.readLine())!=null&&!isValid){
+                    text=line.split(",");
+                    temp=text[1].toCharArray();
+
+                    if(text[0].compareTo(username)==0){
+                        if(password.length==temp.length){
+                            boolean flag=false;
+                            for(int i=0;i<password.length&&!flag;i++){
+                                if(password[i]!=temp[i]){
+                                    flag=true;
+                                }
+                            }
+
+                            if(!flag){
+                                isValid=true;
+                            }
+                        }
+                    }
+                    
+                }
+
+                if(isValid){
+                    this.dispose();
+                    new NewWindow();
+                }
+                else{
+                    JOptionPane.showMessageDialog(this, "Wrong username or password\nTry signing up","Error",JOptionPane.ERROR_MESSAGE);
+                }
+            }
+            catch(FileNotFoundException exc){
+                System.out.println("File not found while sigining in user");
+            }
+            catch(IOException ioexc){
+            }
+            
+            
         }
 
         
