@@ -6,7 +6,6 @@ import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.net.CookieHandler;
 
 import javax.swing.*;
 import javax.swing.border.*;
@@ -122,7 +121,7 @@ public class UserLogIn extends JFrame implements  ActionListener,MouseListener{
 
                 if(isValid){
                     this.dispose();
-                    new NewWindow();
+                    new UserSignUp();
                 }
                 else{
                     JOptionPane.showMessageDialog(this, "Wrong username or password\nTry signing up","Error",JOptionPane.ERROR_MESSAGE);
@@ -135,6 +134,10 @@ public class UserLogIn extends JFrame implements  ActionListener,MouseListener{
             }
             
             
+        }
+        else{
+            this.dispose();
+            UserSignUp userSignUp=new UserSignUp();
         }
 
         
@@ -161,7 +164,6 @@ public class UserLogIn extends JFrame implements  ActionListener,MouseListener{
             logInButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.white, Color.black));
         }
         else{
-
             signUpButton.setForeground(Color.gray);
             signUpButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.white, Color.black));
         }
