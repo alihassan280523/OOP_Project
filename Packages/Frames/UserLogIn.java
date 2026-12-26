@@ -1,25 +1,26 @@
 package Packages.Frames;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.net.CookieHandler;
 
 import javax.swing.*;
 import javax.swing.border.*;
 
 
-public class UserLogIn extends JFrame implements  ActionListener{
+public class UserLogIn extends JFrame implements  ActionListener,MouseListener{
 
     private JPanel panel;
     private JLabel usernameLabel;
     private JTextField usernameTextField;
     private JLabel passwordLabel;
     private JPasswordField passwordField;
-    private JButton logInButton; 
+    private JButton logInButton;
+    private JButton signUpButton;
 
 
     public UserLogIn(){
@@ -44,10 +45,21 @@ public class UserLogIn extends JFrame implements  ActionListener{
 
         logInButton=new JButton("Sign in");
         logInButton.setFont(new Font("Times New Roman",Font.PLAIN,20));
-        logInButton.setBounds(200,350,100,50);
+        logInButton.setBounds(160,350,80,50);
         logInButton.setFocusable(false);
+        logInButton.setForeground(Color.gray);
         logInButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.white, Color.black));
         logInButton.addActionListener(this);
+        logInButton.addMouseListener(this);
+
+        signUpButton=new JButton("Sign up");
+        signUpButton.setFont(new Font("Times New Roman",Font.PLAIN,20));
+        signUpButton.setBounds(260,350,80,50);
+        signUpButton.setFocusable(false);
+        signUpButton.setForeground(Color.gray);
+        signUpButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.white, Color.black));
+        signUpButton.addActionListener(this);
+        signUpButton.addMouseListener(this);
 
         panel=new JPanel(null);
         panel.setBackground(Color.WHITE);
@@ -59,6 +71,7 @@ public class UserLogIn extends JFrame implements  ActionListener{
         panel.add(passwordLabel);
         panel.add(passwordField);
         panel.add(logInButton);
+        panel.add(signUpButton);
 
         setSize(1024,1194);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -125,6 +138,48 @@ public class UserLogIn extends JFrame implements  ActionListener{
         }
 
         
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e){
+        if(e.getSource()==logInButton){
+
+            logInButton.setForeground(Color.black);
+            logInButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.gray, Color.gray));
+        }
+        else{
+            signUpButton.setForeground(Color.black);
+            signUpButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.gray, Color.gray));
+        }
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e){
+        if(e.getSource()==logInButton){
+
+            logInButton.setForeground(Color.gray);
+            logInButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.white, Color.black));
+        }
+        else{
+
+            signUpButton.setForeground(Color.gray);
+            signUpButton.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.LOWERED, Color.white, Color.black));
+        }
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e){
+        logInButton.setBackground(Color.darkGray);
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e){
+        logInButton.setBackground(Color.white);
+    }
+
+    @Override
+    public void mouseClicked(MouseEvent e){
+
     }
 
 }
