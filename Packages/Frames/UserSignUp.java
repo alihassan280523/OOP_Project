@@ -1,6 +1,7 @@
 package Packages.Frames;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -15,11 +16,41 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import javax.swing.SwingWorker;
 import javax.swing.border.EtchedBorder;
 import javax.swing.text.MaskFormatter;
 
 public class UserSignUp extends JFrame implements ActionListener{
-    
+    class Task extends SwingWorker<Void,Void>{
+
+        boolean done=false;
+    @Override
+    public Void doInBackground(){
+        int progress=0;
+        // setProgress(0);
+        while(progress<100){
+            try{
+                Thread.sleep(10);
+            }
+            catch(InterruptedException exc){
+
+            }
+
+            progress++;
+            // setProgress(progress);
+        }
+
+        return null;
+    }
+
+    @Override
+    public void done(){
+        nextButton.setEnabled(true);
+        setCursor(null);
+        dispose();
+        new AccountRegistration(line);
+    }
+}
     private JPanel panel;
     private JLabel headingLabel;
     private JLabel firstNameLabel;
@@ -42,6 +73,8 @@ public class UserSignUp extends JFrame implements ActionListener{
     private Font headingFont;
     private Font textFieldsFont;
     private Font buttonFont;
+    private Task task;
+    private String line;
 
 
     public UserSignUp(){
@@ -164,6 +197,15 @@ public class UserSignUp extends JFrame implements ActionListener{
         if(e.getSource()==signInButton){
             this.dispose();
             new UserLogIn();
+        }
+        else{
+            line=firstNameTextField.getText()+","+lastNameTextField.getText()+",";
+            line+=(maleRadio.isSelected()? "Male,":"Female,");
+            line+=phoneNumberTextField.getText()+","+cnicTextField.getText()+",";
+            nextButton.setEnabled(false);
+            setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            task=new Task();
+            task.execute();
         }
 
         

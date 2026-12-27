@@ -118,10 +118,11 @@ public class UserLogIn extends JFrame implements  ActionListener,MouseListener{
                     }
                     
                 }
+                br.close();
 
                 if(isValid){
-                    this.dispose();
-                    new UserSignUp();
+                    // this.dispose();
+                    JOptionPane.showMessageDialog(this, "User exists","ERROR",JOptionPane.INFORMATION_MESSAGE);
                 }
                 else{
                     JOptionPane.showMessageDialog(this, "Wrong username or password\nTry signing up","Error",JOptionPane.ERROR_MESSAGE);
