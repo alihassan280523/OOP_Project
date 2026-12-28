@@ -83,59 +83,53 @@ public class UserLogIn extends JFrame implements  ActionListener,MouseListener{
 
     @Override
     public void actionPerformed(ActionEvent e){
+        
         if(e.getSource()==logInButton){
-
-            String username=usernameTextField.getText();
             char[] password=passwordField.getPassword();
-            
-
+            String pass=new String(password);
             BufferedReader br=null;
-            String line;
-            String[] text;
             boolean isValid=false;
-            char[] temp=null;
 
-            try{
-
-                br=new BufferedReader(new FileReader("./Packages/UserDataFiles/LogInData.txt"));
-                while((line=br.readLine())!=null&&!isValid){
-                    text=line.split(",");
-                    temp=text[1].toCharArray();
-
-                    if(text[0].compareTo(username)==0){
-                        if(password.length==temp.length){
-                            boolean flag=false;
-                            for(int i=0;i<password.length&&!flag;i++){
-                                if(password[i]!=temp[i]){
-                                    flag=true;
-                                }
-                            }
-
-                            if(!flag){
-                                isValid=true;
-                            }
-                        }
-                    }
-                    
+            
+                
+                if(usernameTextField.getText().compareTo("")==0){
+                    JOptionPane.showMessageDialog(this, "Please Enter Username","ERROR",JOptionPane.ERROR_MESSAGE);
                 }
-                br.close();
-
-                if(isValid){
-                    // this.dispose();
-                    JOptionPane.showMessageDialog(this, "User exists","ERROR",JOptionPane.INFORMATION_MESSAGE);
+                else if(password.length==0){
+                    JOptionPane.showMessageDialog(this, "Please Enter Password","ERROR",JOptionPane.ERROR_MESSAGE);
                 }
                 else{
-                    JOptionPane.showMessageDialog(this, "Wrong username or password\nTry signing up","Error",JOptionPane.ERROR_MESSAGE);
+                    try{
+
+                        br=new BufferedReader(new FileReader("./Packages/UserDataFiles/LogInData.txt"));
+                        String line;
+                        String[] values;
+                        while(!isValid&&(line=br.readLine())!=null){
+                            values=line.split(",");
+                            if(usernameTextField.getText().compareTo(values[0])==0){
+                                if(pass.compareTo(values[1])==0){
+                                    isValid=true;
+                                }
+                            }
+                        }
+
+                        if(isValid){
+                            this.dispose();
+                            new Dashboard();
+                        }
+                        else{
+                            JOptionPane.showMessageDialog(this, "Either username or password in incorrect","ERROR",JOptionPane.ERROR_MESSAGE);
+                        }
+
+                    }catch(FileNotFoundException exc){
+
+                    }
+                    catch(IOException exc){
+
+                    }
+
                 }
             }
-            catch(FileNotFoundException exc){
-                System.out.println("File not found while sigining in user");
-            }
-            catch(IOException ioexc){
-            }
-            
-            
-        }
         else{
             this.dispose();
             UserSignUp userSignUp=new UserSignUp();
