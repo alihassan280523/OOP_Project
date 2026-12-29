@@ -1,8 +1,8 @@
-import Packages.Frames.UserLogIn;
+import Packages.Frames.*;
 
 public class Main{
     public static void main(String[] args) {
 
-        UserLogIn obj=new UserLogIn();
+        new UserLogIn();
     }
 }
